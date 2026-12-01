@@ -1,12 +1,11 @@
-import http, { IncomingMessage, ServerResponse } from 'http';
+import express from 'express';
 
-const server = http.createServer((request: IncomingMessage, response: ServerResponse) => {
-    response.writeHead(200, { 'Content-Type': 'text/plain' });
-    response.end('Hello, world!');
-    console.log('Server responded with "Hello, world!"');
-  }
-);
+const app = express();
 
-server.listen(4000, () => {
-  console.log('Server is running on http://localhost:4000');
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+const port = Number(process.env.PORT ?? 4000);
+app.listen(port, () => {
+  console.log(`Server kører på http://localhost:${port}`);
 });

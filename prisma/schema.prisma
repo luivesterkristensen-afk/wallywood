@@ -25,6 +25,9 @@ model user {
   isActive Boolean
   createdAt DateTime @default(now()) 
 
+  ratings userRating[]
+  cartlines cartlines[]
+  
   @@map("users")
 }
 
@@ -34,7 +37,11 @@ model userRating {
   userId Int
   posterId Int
   numStars Int
-  createdAt DateTime
+  createdAt DateTime @default(now())
+  
+  user user @relation(fields: [userId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
+
 
   @@map("userRatings")
 }
@@ -53,17 +60,25 @@ model poster {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  genres genrePosterRel[]
+  ratings userRating[]
+  cartlines cartlines[]
+
   @@map("posters")
 }
 
 // CARTLINES
 model cartlines {
+  id Int @id @default(autoincrement())
   userId Int
   posterId Int
   quantity Int
-  createdAt DateTime @default(now()) 
+  createdAt DateTime @default(now())
 
-  @@id([userId, posterId])
+  user user @relation(fields: [userId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
+
+  @@unique([userId, posterId])
   @@map("cartlines")
 }
 
@@ -75,12 +90,17 @@ model genre {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  posters genrePosterRel[]
+
   @@map("genres")
 }
 
 model genrePosterRel {
   genreId Int
   posterId Int
+
+  genre genre @relation(fields: [genreId], references: [id])
+  poster poster @relation(fields: [posterId], references: [id])
 
   @@id([genreId, posterId])
   @@map("genrePosterRel")
