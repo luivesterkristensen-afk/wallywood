@@ -1,12 +1,12 @@
 import { Router } from 'express'
-import { userController } from '../controllers/userController.js'
+import { UserController } from '../controllers/userController.js'
 
 const router = Router()
 
-router.get('/', userController.getRecords)
-router.get('/:id', userController.getRecord)
-router.delete('/:id', userController.deleteRecord)
-router.put('/:id', userController.updateRecord)
-router.post('/', userController.createRecord)
+router.get('/', UserController.getRecords)
+router.get('/:id', UserController.getRecord)
+router.delete('/:id', UserController.deleteRecord)
+router.put('/:id', UserController.updateRecord)
+router.post('/', UserController.createRecord)
 
 export default router
