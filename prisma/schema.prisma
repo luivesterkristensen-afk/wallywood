@@ -51,7 +51,7 @@ model userRating {
 model poster {
   id Int @id @default(autoincrement())
   name String
-  slug String
+  slug String @unique
   description String
   image String
   width Int

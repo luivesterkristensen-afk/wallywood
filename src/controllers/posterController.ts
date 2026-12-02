@@ -4,16 +4,77 @@ import { prisma } from '../prisma.js'
 class posterController {
 
 
-    getRecords = async(req: Request, res: Response) => {
-        try {
-            const data = await prisma.poster.findMany({
-                
-            })
-            res.json(data)
-        } catch (error) {
-            console.error(`Der er en fejl ved at hente posters ${error}`)
+    getRecords = async (req: Request, res: Response) => {
+  try {
+    const genre =
+      typeof req.query.genre === "string"
+        ? req.query.genre
+        : undefined;
+
+    const data = await prisma.poster.findMany({
+      where: genre
+        ? {
+            genres: {
+              some: {
+                genre: {
+                  slug: genre
+                }
+              }
+            }
+          }
+        : undefined,
+
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        image: true,
+        description: true,
+        price: true,
+        stock: true,
+
+        genres: {
+          select: {
+            genre: {
+              select: {
+                title: true,
+                slug: true
+              }
+            }
+          }
         }
-    }
+      }
+    });
+
+    return res.json(data);
+  } catch (error) {
+    console.error("Fejl ved hentning af posters fordi", error);
+
+    return res.status(500).json({
+      message: "Kunne ikke hente posters"
+    });
+  }
+};
+
+ getRecordBySlug = async (req: Request, res: Response) => {
+  const { slug } = req.params;
+
+  if (typeof slug !== 'string' || !slug.trim()) {
+    return res.status(400).json({ error: 'Slug mangler eller er ugyldig' });
+  }
+
+  try {
+    const data = await prisma.poster.findFirst({
+      where: { slug: slug },
+      include: { genres: true }
+    })
+
+    return res.status(200).json(data)
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Kunne ikke finde posteren' });
+  }
+}
 
     getRecord = async(req: Request, res: Response) => {
         try {
