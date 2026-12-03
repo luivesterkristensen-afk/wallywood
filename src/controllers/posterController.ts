@@ -3,7 +3,7 @@ import { prisma } from '../prisma.js'
 
 class posterController {
 
-
+    // SE ALLE POSTERS
     getRecords = async (req: Request, res: Response) => {
   try {
     const genre =
@@ -55,7 +55,7 @@ class posterController {
     });
   }
 };
-
+  // FIND EN POSTER BASERET PÅ DENS SLUG
  getRecordBySlug = async (req: Request, res: Response) => {
   const { slug } = req.params;
 
@@ -76,6 +76,7 @@ class posterController {
   }
 }
 
+    // FIND EN SPECIFIK POSTER
     getRecord = async(req: Request, res: Response) => {
         try {
             const id = Number(req.params.id)
@@ -89,7 +90,8 @@ class posterController {
             console.error(`kunne ikke finde posteren pga. ${error}`);
         }
     }
-
+    
+    // LAV EN NY POSTER
     createRecord = async(req: Request, res: Response) => {
             const { ...posterData } = req.body
     
@@ -119,7 +121,8 @@ class posterController {
                 })
             }
         }
-
+        
+        // OPDATER EKSISTERENDE POSTER
         updateRecord = async(req: Request, res: Response) => {
             const { id } = req.params
             const { ...posterData } = req.body
@@ -137,6 +140,7 @@ class posterController {
             }
         }
 
+        // SLET EN POSTER
         deleteRecord = async(req: Request, res: Response) => {
             try {
                 const id = Number(req.params.id)

@@ -10,7 +10,7 @@ class userController {
             const data = await prisma.user.findMany({
                 omit: {
                     password: true,
-                    // refreshToken: true
+                    refreshToken: true
                 }
             })
             res.json(data)
@@ -33,7 +33,7 @@ class userController {
         console.error(`kunne ikke finde brugere i databasen pga. ${error}`);
     }
 }
-
+    // LAV EN NY BRUGER
     createRecord = async(req: Request, res: Response) => {
         const { password, ...userData } = req.body
 
@@ -54,7 +54,7 @@ class userController {
             console.error(`Kunne ikke oprette bruger, fordi: ${error}`)
         }
     }
-
+    // OPDATER EN EKSISTERENDE BRUGER
     updateRecord = async(req: Request, res: Response) => {
         const { id } = req.params
         const { password, isActive, ...userData } = req.body
@@ -76,7 +76,8 @@ class userController {
             console.error(`Fejl: ${error}`)
         }
     }
-
+    
+    // SLET EN BRUGER
     deleteRecord = async(req: Request, res: Response) => {
         try {
             const id = Number(req.params.id)

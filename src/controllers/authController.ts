@@ -30,6 +30,7 @@ class AuthController {
     if (!secret) {
         throw new Error("JWT secret mangler!");    
     }
+
     const expiresIn = type === "access" ? 900 : 604800;
 
   // Generer en signeret JWT
@@ -197,7 +198,7 @@ refreshAccessToken = async (req: Request, res: Response) => {
       return res.status(401).json({ message: "Ugyldig refresh token" });
     }
 
-    // Find brugeren i databasen
+    // Find brugeren i database
     const user = await prisma.user.findUnique({
       where: { id: decoded.data.id }
     });
@@ -206,7 +207,7 @@ refreshAccessToken = async (req: Request, res: Response) => {
       return res.status(401).json({ message: "Ugyldig refresh token" });
     }
 
-    // Sammenlign token med hashen i databasen
+    // Sammenlign token med hash i database
     const isValid = await bcrypt.compare(refreshToken, user.refreshToken);
 
     if (!isValid) {

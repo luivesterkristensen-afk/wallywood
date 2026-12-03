@@ -3,6 +3,7 @@ import { prisma } from '../prisma.js'
 
 class genreController {
 
+    // FÅ ALLE GENRER
     getRecords = async(req: Request, res: Response) => {
         try {
             const data = await prisma.genre.findMany({
@@ -14,6 +15,7 @@ class genreController {
         }
     }
 
+    // FÅ EN ENKELT GENRE UD
     getRecord = async(req: Request, res: Response) => {
         try {
             const id = Number(req.params.id)
@@ -28,6 +30,7 @@ class genreController {
         }
     }
 
+    // LAV EN GENRE
     createRecord = async(req: Request, res: Response) => {
             const { ...genreData } = req.body
     
@@ -52,6 +55,7 @@ class genreController {
             }
         }
 
+        // OPDATER EN EKSISTERENDE GENRE
         updateRecord = async(req: Request, res: Response) => {
             const { id } = req.params
             const { ...genreData } = req.body
@@ -69,6 +73,7 @@ class genreController {
             }
         }
 
+        // SLET EN GENRE
         deleteRecord = async(req: Request, res: Response) => {
         try {
             const id = Number(req.params.id)
