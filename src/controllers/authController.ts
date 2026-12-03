@@ -163,7 +163,7 @@ requireRole = (...roles: Role[]) => {
 
       // Brugeren har adgang
       next();
-
+      
     } catch (error) {
       console.error(error);
       return res.status(500).json({ message: "Server fejl" });
