@@ -57,7 +57,7 @@ class userController {
 
     updateRecord = async(req: Request, res: Response) => {
         const { id } = req.params
-        const { password, zipcode, isActive, ...userData } = req.body
+        const { password, isActive, ...userData } = req.body
 
         if (typeof password === "string" && password.length > 0) {
             userData.password = await bcrypt.hash(password, 10)
@@ -68,7 +68,6 @@ class userController {
                 where: {id: Number(id)},
                 data: {
                     ...userData,
-                    zipcode: Number(zipcode),
                     isActive: Boolean(isActive)
                 }
             })

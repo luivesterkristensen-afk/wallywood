@@ -103,18 +103,18 @@ class AuthController {
                         select: { role: true, isActive: true }
                     });
                     if (!user || !user.isActive) {
-                        return res.status(403).json({ message: "Access denied" });
+                        return res.status(403).json({ message: "Du må ikke få adgang" });
                     }
                     // Kontrollér om brugerens rolle er tilladt
                     if (!roles.includes(user.role)) {
-                        return res.status(403).json({ message: "Insufficient permissions" });
+                        return res.status(403).json({ message: "Du har ikke adgang!" });
                     }
                     // Brugeren har adgang
                     next();
                 }
                 catch (error) {
                     console.error(error);
-                    return res.status(500).json({ message: "Internal server error" });
+                    return res.status(500).json({ message: "Server fejl" });
                 }
             };
         };
@@ -123,11 +123,11 @@ class AuthController {
                 // Hent refresh token fra request body
                 const { refreshToken } = req.body ?? {};
                 if (typeof refreshToken !== "string" || !refreshToken) {
-                    return res.status(401).json({ message: "Refresh token required" });
+                    return res.status(401).json({ message: "Du skal bruge en Refresh token" });
                 }
                 const secret = process.env.JWT_REFRESH_SECRET;
                 if (!secret) {
-                    return res.status(500).json({ message: "JWT secret is missing" });
+                    return res.status(500).json({ message: "JWT secret mangler" });
                 }
                 // Kontrollér refresh tokenens signatur og udløbstid
                 const decoded = jwt.verify(refreshToken, secret, {
@@ -137,45 +137,44 @@ class AuthController {
                     typeof decoded.data !== "object" ||
                     decoded.data === null ||
                     !Number.isInteger(decoded.data.id)) {
-                    return res.status(401).json({ message: "Invalid refresh token" });
+                    return res.status(401).json({ message: "Ugyldig refresh token" });
                 }
                 // Find brugeren i databasen
                 const user = await prisma.user.findUnique({
                     where: { id: decoded.data.id }
                 });
                 if (!user || !user.isActive || !user.refreshToken) {
-                    return res.status(401).json({ message: "Invalid refresh token" });
+                    return res.status(401).json({ message: "Ugyldig refresh token" });
                 }
                 // Sammenlign token med hashen i databasen
                 const isValid = await bcrypt.compare(refreshToken, user.refreshToken);
                 if (!isValid) {
-                    return res.status(401).json({ message: "Invalid refresh token" });
+                    return res.status(401).json({ message: "Ugyldig refresh token" });
                 }
                 // Generer en ny access token
                 const accessToken = this.generateToken(user, "access");
                 return res.json({ accessToken });
             }
             catch (error) {
-                return res.status(401).json({ message: "Invalid or expired refresh token" });
+                return res.status(401).json({ message: "Ugyldig eller udløbet access token" });
             }
         };
         this.logout = async (req, res) => {
             try {
-                // Hent brugerens id fra authorize middleware
                 const id = req.user?.id;
                 if (!id) {
                     return res.status(401).json({ message: "Unauthorized" });
                 }
-                // Fjern refresh token fra databasen
+                // opdater
                 await prisma.user.updateMany({
                     where: { id },
                     data: { refreshToken: null }
                 });
-                return res.json({ message: "Logged out successfully" });
+                return res.json({ message: "Du er nu logget ud." });
             }
             catch (error) {
                 console.error(error);
-                return res.status(500).json({ message: "Internal server error" });
+                return res.status(500).json({ message: "Server fejl" });
             }
         };
     }

@@ -1,5 +1,15 @@
 import { prisma } from "../src/prisma.js";
 import { readFileSync } from "node:fs";
+export default defineConfig({
+    schema: "prisma/schema.prisma",
+    migrations: {
+        path: "prisma/migrations",
+        seed: "tsx ./prisma/seed.ts" // <-- Indsæt reference til seed filen her
+    },
+    datasource: {
+        url: env("DATABASE_URL")
+    }
+});
 const seed = async () => {
     const cartlines = JSON.parse(readFileSync("./prisma/data/cartlines.json", "utf-8"));
     const genres = JSON.parse(readFileSync("./prisma/data/genre.json", "utf-8"));

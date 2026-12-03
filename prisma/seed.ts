@@ -1,5 +1,7 @@
 import { prisma } from "../src/prisma.js";
 import { readFileSync } from "node:fs";
+import bcrypt from 'bcrypt'
+
 
 const seed = async () => {
 

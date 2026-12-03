@@ -19,7 +19,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "prisma:studio": "prisma studio --url file://./dev.db",
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts",
+    "reset": "prisma migrate reset"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

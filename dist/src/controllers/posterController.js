@@ -47,6 +47,23 @@ class posterController {
                 });
             }
         };
+        this.getRecordBySlug = async (req, res) => {
+            const { slug } = req.params;
+            if (typeof slug !== 'string' || !slug.trim()) {
+                return res.status(400).json({ error: 'Slug mangler eller er ugyldig' });
+            }
+            try {
+                const data = await prisma.poster.findFirst({
+                    where: { slug: slug },
+                    include: { genres: true }
+                });
+                return res.status(200).json(data);
+            }
+            catch (error) {
+                console.error(error);
+                res.status(500).json({ error: 'Kunne ikke finde posteren' });
+            }
+        };
         this.getRecord = async (req, res) => {
             try {
                 const id = Number(req.params.id);
